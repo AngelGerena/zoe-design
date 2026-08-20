@@ -1,0 +1,21 @@
+/* Self-hosted variable fonts, Latin subset only.
+   Family names deliberately match the tokens ('Inter' / 'Jost') — fontsource's
+   own CSS registers them as 'Inter Variable' / 'Jost Variable', which would
+   silently never match var(--font-ui) / var(--font-display).
+   Both SIL Open Font License. No external requests, no Google Fonts. */
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2-variations');
+}
+
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('@fontsource-variable/jost/files/jost-latin-wght-normal.woff2') format('woff2-variations');
+}

@@ -1,0 +1,342 @@
+/* =========================================================================
+   ZOE DESIGN — Token Contract  v2 (dark-first)
+   Finesse OS names, Zoe's values. All Nike naming, fonts and residue removed.
+
+   CHANGED IN v2: the public site is now dark-ground by default. Light is a
+   scoped override used for the admin portal and any white "gallery break"
+   section on the public site.
+
+   STATUS: --accent is a PLACEHOLDER pending the client's logo.
+   Resample it from the logo file. Do not ship with the placeholder in place.
+
+   FONTS: Jost (display) + Inter (UI). Both SIL Open Font License.
+   Self-host both — do not hotlink Google Fonts on a client site.
+   ========================================================================= */
+
+:root {
+  /* ---------------------------------------------------------------------
+     GROUND — dark editorial. Not pure black: #0A0A0A holds detail in
+     product shadows where #000 crushes them flat.
+     --------------------------------------------------------------------- */
+  --surface:      #0A0A0A;   /* page background                             */
+  --surface-card: #141414;   /* product card / panel fill                   */
+  --surface-mist: #1C1C1C;   /* search field, tag pills, raised strips      */
+  --line:         #2A2A2A;   /* hairlines, dividers, grid seams             */
+
+  /* ---------------------------------------------------------------------
+     STRUCTURE — on a dark ground the authoritative fill inverts to white.
+     --------------------------------------------------------------------- */
+  --brand:        #FFFFFF;   /* primary button fill, wordmark               */
+  --brand-soft:   #E8E8E6;   /* hover on primary                            */
+  --brand-deep:   #000000;   /* deepest ground, type on white fills         */
+
+  /* ---------------------------------------------------------------------
+     ACCENT — sampled directly from the logo artwork.
+     Gold is the accent: 12.8:1 on our ground, the highest-contrast
+     chromatic color in the mark, and it reads premium on black.
+     ONLY on: primary CTA, active nav state, focus ring, in-stock badge,
+     price on sale. Nowhere else.
+     --------------------------------------------------------------------- */
+  --accent:       #FDC91C;   /* Zoe Gold — 12.77:1 on --surface            */
+  --accent-soft:  #2A2210;   /* gold at 8% over ground — badge/hover fill  */
+  --accent-deep:  #DD5A06;   /* Torch — pressed state, gradient end stop   */
+
+  /* ---------------------------------------------------------------------
+     ELECTRIC — the cobalt glow from the logo. STRUCTURAL, not an accent.
+     Large areas only: hero glow, tile edge, section rule, image ring.
+     --electric raw is 3.18:1 — it FAILS AA for text and small UI.
+     Use --electric-lift for anything a person has to read or click.
+     --------------------------------------------------------------------- */
+  --electric:      #0658D6;  /* 3.18:1 — large graphics and fills ONLY     */
+  --electric-deep: #0233B9;  /* 2.05:1 — gradient end stop, never alone    */
+  --electric-lift: #4282F0;  /* 5.36:1 — links, icons, small UI on dark    */
+
+  /* ---------------------------------------------------------------------
+     TYPE COLOR — measured against #0A0A0A
+     --------------------------------------------------------------------- */
+  --text:         #FFFFFF;   /* 19.9:1                                      */
+  --muted:        #A1A1A3;   /*  8.2:1  secondary copy, footer links        */
+  --faint:        #6B6B6D;   /*  3.4:1  LARGE TEXT AND DISABLED ONLY        */
+  --on-light:     #111111;   /* type sitting on white fills                 */
+
+  /* ---------------------------------------------------------------------
+     STATUS — tuned to sit on a near-black ground. Bootstrap defaults go
+     muddy down here; these are lifted and desaturated to stay legible.
+     --------------------------------------------------------------------- */
+  --danger:  #F2726F;  --danger-bg:  #2A1414;
+  --success: #5FCB98;  --success-bg: #0F2419;
+  --warn:    #E5B252;  --warn-bg:    #2A2113;
+  --info:    #7FAEE8;  --info-bg:    #131F2E;
+
+  /* ---------------------------------------------------------------------
+     TYPE FACES
+     Display: Jost — Futura lineage, geometric, carries the hero.
+     UI: Inter — neo-grotesque, crisp at 12px for the product pills.
+     --------------------------------------------------------------------- */
+  --font-display: 'Jost', 'Futura', ui-sans-serif, system-ui, sans-serif;
+  --font-ui:      'Inter', ui-sans-serif, system-ui, -apple-system,
+                  BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Restraint is the point. 400 and 500 only on the public site.
+     600 permitted in the admin portal for table headers. */
+  --weight-regular: 400;
+  --weight-medium:  500;
+
+  /* ---------------------------------------------------------------------
+     TYPE SCALE — fluid, not stepped. A locked 76px display overflows a
+     390px phone; clamp() still reaches 76px on desktop.
+     --------------------------------------------------------------------- */
+  --text-caption:     0.75rem;                         /* 12px             */
+  --text-body-sm:     0.875rem;                        /* 14px             */
+  --text-body:        1rem;                            /* 16px — floor     */
+  --text-subheading:  clamp(1.125rem, 1.6vw, 1.25rem); /* 18 → 20px        */
+  --text-heading:     clamp(1.375rem, 2.6vw, 1.5rem);  /* 22 → 24px        */
+  --text-display:     clamp(2.5rem, 9vw, 4.75rem);     /* 40 → 76px        */
+
+  --leading-caption:    1.5;
+  --leading-body:       1.75;
+  --leading-subheading: 1.5;
+  --leading-heading:    1.2;
+  --leading-display:    1.0;   /* locked at 1.0 — the hero's signature     */
+
+  /* Tracking — display type at hero scale needs negative tracking on a
+     dark ground or it reads loose. */
+  --track-display: -0.02em;
+  --track-label:    0.08em;   /* the small uppercase category labels        */
+
+  /* ---------------------------------------------------------------------
+     SPACING — 4px base unit, compact density
+     --------------------------------------------------------------------- */
+  --space-1:  4px;   --space-2:  8px;   --space-3:  12px;
+  --space-4:  16px;  --space-5:  20px;  --space-6:  24px;
+  --space-8:  36px;  --space-10: 48px;  --space-12: 64px;
+
+  /* ---------------------------------------------------------------------
+     RADIUS — sharp cards, pill buttons. This pairing is what makes the
+     layout read premium rather than generic-SaaS. Do not round the cards.
+     --------------------------------------------------------------------- */
+  --radius:      0px;      /* cards, product tiles, image containers        */
+  --radius-sm:   0px;      /* inputs                                        */
+  --radius-pill: 999px;    /* every button, without exception               */
+  --radius-nav:  24px;     /* search field, utility bar, tag pills          */
+
+  /* ---------------------------------------------------------------------
+     LAYOUT
+     --------------------------------------------------------------------- */
+  --page-max:    1440px;   /* nav + footer grid only; hero is full-bleed    */
+  --container:   1180px;   /* admin portal + text-bearing sections          */
+  --section-gap: clamp(40px, 6vw, 72px);
+  --card-pad:    12px;
+  --element-gap: 8px;
+
+  /* ---------------------------------------------------------------------
+     ELEVATION — no shadows on the public site. On a dark ground depth
+     comes from a bright top edge, not a drop shadow.
+     --------------------------------------------------------------------- */
+  --shadow-none:  none;
+  --edge-lift:    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --shadow-admin: 0 1px 2px rgba(0, 0, 0, 0.06),
+                  0 4px 12px rgba(0, 0, 0, 0.04);
+
+  /* Motion — opacity and scale only. No decorative transitions. */
+  --ease:     cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast: 0.06s;
+  --dur:      0.15s;
+}
+
+/* =========================================================================
+   LIGHT SCOPE
+   Used for: the admin portal (whole app), and any white "gallery break"
+   section on the public site. Same token names, inverted values — so every
+   component works in both without a single conditional.
+   Usage: <div data-surface="light"> ... </div>  or  <body data-surface="light">
+   ========================================================================= */
+
+[data-surface="light"] {
+  --surface:      #FAFAF9;
+  --surface-card: #FFFFFF;
+  --surface-mist: #F5F5F5;
+  --line:         #E5E5E5;
+
+  --brand:        #111111;
+  --brand-soft:   #1C1C1C;
+  --brand-deep:   #000000;
+
+  /* Gold is 1.48:1 on a light ground — invisible as text. In the light
+     scope the accent shifts to Torch (3.63:1) for large type, and gold
+     survives only as a fill behind dark text. */
+  --accent:       #DD5A06;   /* Torch — 3.63:1 on light, large text only   */
+  --accent-soft:  #FFF4E0;   /* gold tint — badge fill under dark text     */
+  --accent-deep:  #934C24;   /* 6.09:1 — safe for body-size accent text    */
+
+  --electric:      #0658D6;  /* 5.96:1 on light — safe for links here      */
+  --electric-deep: #0233B9;  /* 9.24:1 — headings, strong emphasis         */
+  --electric-lift: #0658D6;
+
+  --text:         #111111;
+  --muted:        #707072;
+  --faint:        #9E9EA0;
+  --on-light:     #FFFFFF;   /* inverts: type on the dark fill             */
+
+  --danger:  #A32D2D;  --danger-bg:  #FBF0F0;
+  --success: #1F6F4A;  --success-bg: #EFF6F2;
+  --warn:    #9A6B10;  --warn-bg:    #FBF5E9;
+  --info:    #2B4C7E;  --info-bg:    #EEF2F8;
+
+  --edge-lift: none;
+
+  background: var(--surface);
+  color: var(--text);
+}
+
+/* =========================================================================
+   BASE
+   ========================================================================= */
+
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  font-weight: var(--weight-regular);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+html, body { max-width: 100%; overflow-x: hidden; }
+img, picture, video, canvas { max-width: 100%; display: block; }
+
+h1 {
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  line-height: var(--leading-display);
+  letter-spacing: var(--track-display);
+  font-weight: var(--weight-medium);
+  margin: 0;
+}
+
+h2 {
+  font-family: var(--font-display);
+  font-size: var(--text-heading);
+  line-height: var(--leading-heading);
+  font-weight: var(--weight-medium);
+  margin: 0;
+}
+
+/* The small uppercase category label that sits above every headline */
+.label {
+  font-family: var(--font-ui);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* =========================================================================
+   BUTTONS — pill is the only geometry. Two treatments, never a third.
+   ========================================================================= */
+
+.btn {
+  display: inline-block;
+  font-family: var(--font-ui);
+  font-size: var(--text-body);
+  font-weight: var(--weight-medium);
+  line-height: 1.5;
+  padding: 11px 26px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--brand);
+  background: var(--brand);
+  color: var(--brand-deep);
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: var(--shadow-none);
+  transition: opacity var(--dur) var(--ease),
+              transform var(--dur-fast) var(--ease);
+}
+.btn:hover         { opacity: 0.85; }
+.btn:active        { transform: scale(0.985); }
+.btn:disabled      { opacity: 0.4; cursor: not-allowed; }
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* Outlined — for the secondary action beside a primary */
+.btn--ghost {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--line);
+}
+.btn--ghost:hover { border-color: var(--text); opacity: 1; }
+
+/* =========================================================================
+   FORM CONTROLS — 16px floor, or iOS zooms on focus.
+   ========================================================================= */
+
+input, select, textarea {
+  font-family: var(--font-ui);
+  font-size: 16px;
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-card);
+  color: var(--text);
+}
+input::placeholder, textarea::placeholder { color: var(--faint); }
+input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+textarea { min-height: 90px; resize: vertical; }
+
+label {
+  display: block;
+  font-size: var(--text-body-sm);
+  font-weight: var(--weight-medium);
+  color: var(--muted);
+  margin: 10px 0 4px;
+}
+
+/* Nav search field — the one rounded input in the system */
+.field--search {
+  background: var(--surface-mist);
+  border: none;
+  border-radius: var(--radius-nav);
+  padding: 9px 18px;
+}
+
+/* =========================================================================
+   LAYOUT PRIMITIVES
+   ========================================================================= */
+
+.container       { max-width: var(--container); margin: 0 auto;
+                   padding: 0 clamp(18px, 4vw, 40px); width: 100%; }
+.container--wide { max-width: var(--page-max); }
+
+.section       { padding: var(--section-gap) 0; }
+.section--seam { border-top: 1px solid var(--line); }
+
+/* Full-bleed — hero and category tiles carry no max-width */
+.bleed { width: 100%; max-width: none; margin: 0; }
+
+/* =========================================================================
+   STATUS — admin portal
+   ========================================================================= */
+
+.notice  { background: var(--surface-card); border-left: 2px solid var(--accent);
+           padding: 11px 14px; }
+.error   { background: var(--danger-bg);  border: 1px solid var(--danger);  color: var(--danger); }
+.success { background: var(--success-bg); border: 1px solid var(--success); color: var(--success); }
+.warn    { background: var(--warn-bg);    border: 1px solid var(--warn);    color: var(--warn); }
+
+/* =========================================================================
+   MOTION SAFETY
+   ========================================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

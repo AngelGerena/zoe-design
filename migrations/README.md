@@ -1,0 +1,1 @@
+-- See chat delivery. Run 001 then 002 in the Supabase SQL Editor, in order.
